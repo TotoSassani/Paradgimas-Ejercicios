@@ -1,4 +1,6 @@
 -- 1) Definir la función esMultiploDeTres/1, que devuelve True si un número es múltiplo de 3 
+{-# OPTIONS_GHC -Wno-unrecognised-pragmas #-}
+{-# HLINT ignore "Eta reduce" #-}
 multiploTres :: Int -> Bool
 multiploTres numero =  mod numero 3 == 0
 
@@ -81,13 +83,25 @@ diasNormales medicion1 medicion2 medicion3 = not(diasLocos medicion1 medicion2 m
 -- 2 kg x cm arriba de los 3 metros
 -- Los pinos se usan para llevarlos a una fábrica de muebles, a la que le sirven árboles de entre 400 y 1000 kilos, un pino fuera de este rango no le sirve a la fábrica
 
-pasajeCm :: Float -> Float
+pasajeCm :: Int -> Int
 pasajeCm metro = metro * 100
 
-pesoPinos :: Float -> Float 
-                       -- 400//400-100//300           
-pesoPinos altura = (pasajeCm altura - 300) * 3 + (300 - pasajeCm altura) * 2
-    -- | pasajeCm altura <= 300 = pasajeCm altura * 3
-    -- | otherwise = pasajeCm altura * 2
+pesoPinos :: Int -> Int                        
+pesoPinos altura 
+    |pasajeCm altura <= 300 = 3 * pasajeCm altura 
+    |otherwise = 300 * 3 + (pasajeCm altura - 300) * 2
+
+--Definir la función esPesoUtil, recibe un peso en kg y devuelve True si un pino de ese peso le sirve a la fábrica, y False en caso contrario. 
+-- a la que le sirven árboles de entre 400 y 1000 kilos
+
+esPesoUtil :: Int -> Bool
+esPesoUtil peso = peso >= 400 && peso <= 1000
+
+---Definir la función sirvePino, recibe la altura de un pino y devuelve True si un pino de ese peso le sirve a la fábrica, y False en caso contrario. Usar composición en la definición. 
+
+sirvePino :: Int -> Bool
+sirvePino altura = esPesoUtil . pesoPinos $ altura 
+--OTRA MANERA ::: sirvePino altura = esPesoUtil(pesoPinos altura)
+
 
 
