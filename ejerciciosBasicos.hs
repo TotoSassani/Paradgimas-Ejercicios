@@ -1,3 +1,8 @@
+-- module EjerciciosBasicos where
+-- import PdePreludat
+
+-- sumar a b = a+ b
+
 -- 1) Definir la función esMultiploDeTres/1, que devuelve True si un número es múltiplo de 3 
 {-# OPTIONS_GHC -Wno-unrecognised-pragmas #-}
 {-# HLINT ignore "Eta reduce" #-}
